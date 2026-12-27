@@ -15,7 +15,7 @@ customer. An EventBridge Scheduler runs a second workflow that writes a sales su
 | Item | Link |
 | --- | --- |
 | Source code | https://github.com/MuhammetDemir0/se4458-order-workflows |
-| Demo video | `<add the YouTube / Google Drive link>` |
+| Demo video | https://youtu.be/cEHsuzh-irk |
 | Test results on AWS | [docs/test-results/RESULTS.md](docs/test-results/RESULTS.md) |
 | Data model | [database/data-model.md](database/data-model.md) |
 
