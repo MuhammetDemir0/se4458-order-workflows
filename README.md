@@ -803,5 +803,4 @@ scripts/                     seed_data.py, run_scenarios.py
 test-data/orders/            sample order files for every scenario
 tests/                       services, architecture, functions, scenarios, definitions
 docs/test-results/           results of the scenario run on AWS
-docs/screenshots/            console screenshots used in the video
 ```
