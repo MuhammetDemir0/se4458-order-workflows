@@ -1,0 +1,13 @@
+{
+  "orderId": "ORD-6001",
+  "customerId": "CUST-105",
+  "items": [
+    {
+      "productId": "P200",
+      "quantity": 1
+    }
+  ],
+  "paymentMethod": "CREDIT_CARD",
+  "deliveryType": "EXPRESS",
+  "paymentToken": "tok_temporary_failure"
+}

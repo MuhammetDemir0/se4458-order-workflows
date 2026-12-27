@@ -1,0 +1,8 @@
+[
+  { "customerId": "CUST-101", "name": "Ayse Yilmaz", "email": "ayse.yilmaz@example.com", "status": "ACTIVE", "segment": "REGULAR", "createdAt": "2025-03-12T09:00:00.000000Z" },
+  { "customerId": "CUST-102", "name": "Mehmet Kaya", "email": "mehmet.kaya@example.com", "status": "ACTIVE", "segment": "PREMIUM", "createdAt": "2024-11-02T14:30:00.000000Z" },
+  { "customerId": "CUST-103", "name": "Zeynep Arslan", "email": "zeynep.arslan@example.com", "status": "BLOCKED", "statusReason": "Repeated payment chargebacks", "segment": "REGULAR", "createdAt": "2025-06-21T18:45:00.000000Z" },
+  { "customerId": "CUST-104", "name": "Can Ozturk", "email": "", "status": "ACTIVE", "segment": "REGULAR", "createdAt": "2026-01-05T08:15:00.000000Z" },
+  { "customerId": "CUST-105", "name": "Elif Sahin", "email": "elif.sahin@example.com", "status": "ACTIVE", "segment": "REGULAR", "createdAt": "2026-02-17T11:20:00.000000Z" },
+  { "customerId": "CUST-106", "name": "Burak Celik", "email": "burak.celik@example.com", "status": "ACTIVE", "segment": "REGULAR", "createdAt": "2026-04-09T16:05:00.000000Z" }
+]

@@ -1,0 +1,22 @@
+{
+  "Name": "${schedule_name}",
+  "Description": "Starts the order reporting workflow. Each run reports the period [scheduledTime - periodMinutes, scheduledTime).",
+  "ScheduleExpression": "${schedule_expression}",
+  "ScheduleExpressionTimezone": "${timezone}",
+  "FlexibleTimeWindow": { "Mode": "OFF" },
+  "State": "${state}",
+  "Target": {
+    "Arn": "${state_machine_arn}",
+    "RoleArn": "${role_arn}",
+    "Input": {
+      "scheduledTime": "<aws.scheduler.scheduled-time>",
+      "periodMinutes": ${period_minutes},
+      "scheduleArn": "<aws.scheduler.schedule-arn>",
+      "executionId": "<aws.scheduler.execution-id>"
+    },
+    "RetryPolicy": {
+      "MaximumRetryAttempts": 3,
+      "MaximumEventAgeInSeconds": 3600
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "T01": {
+    "key": "incoming/T01-valid-order.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:79dc76ae-5712-2e90-f122-a15bb6c97b95_8176b780-7030-989c-b820-cdc3829c98c1",
+    "status": "SUCCEEDED",
+    "error": null,
+    "cause": null,
+    "output": {
+      "orderId": "ORD-1001",
+      "status": "CONFIRMED",
+      "totalAmount": 154.9,
+      "paymentId": "PAY-C7060B4C669A",
+      "notificationStatus": "SENT"
+    },
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "CalculateOrderTotal",
+      "ReserveInventory",
+      "WasStockReserved",
+      "ProcessPayment",
+      "ConfirmOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderConfirmed"
+    ],
+    "taskFailures": {}
+  },
+  "T02": {
+    "key": "incoming/T02-invalid-order.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:6eaa34ed-daa8-5624-989f-fcf6ef0cc670_d758b49e-1736-f860-176a-65e317b3b16f",
+    "status": "FAILED",
+    "error": "OrderRejected.INVALID_ORDER",
+    "cause": "items[0].quantity must be between 1 and 100; items[1].quantity must be an integer; paymentMethod must be one of ['CREDIT_CARD', 'DEBIT_CARD', 'PAYPAL']; deliveryType must be one of ['EXPRESS', 'STANDARD']",
+    "output": null,
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "RejectOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderRejected"
+    ],
+    "taskFailures": {}
+  },
+  "T02b": {
+    "key": "incoming/T02b-malformed.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:fb21ed62-728e-81d3-597d-347e6676ed33_5122dd40-a870-972a-a4e1-e2359027e197",
+    "status": "FAILED",
+    "error": "OrderRejected.INVALID_ORDER",
+    "cause": "Order file is not valid UTF-8 JSON: JSONDecodeError",
+    "output": null,
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "RejectOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderRejected"
+    ],
+    "taskFailures": {}
+  },
+  "T03": {
+    "key": "incoming/T03-insufficient-stock.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:81cf88fa-e5be-3c3a-003a-c2608c33023e_4b400c2a-4215-feb9-5e36-dd97df4b6721",
+    "status": "FAILED",
+    "error": "OrderRejected.INSUFFICIENT_STOCK",
+    "cause": "Product P300: requested 60, available 48",
+    "output": null,
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "RejectOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderRejected"
+    ],
+    "taskFailures": {}
+  },
+  "T04": {
+    "key": "incoming/T04-blocked-customer.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:5ad2fdec-b372-f680-4ca7-7f4f427f15e3_6d0b064c-7142-00b5-937a-d97b46dcca96",
+    "status": "FAILED",
+    "error": "OrderRejected.CUSTOMER_BLOCKED",
+    "cause": "Customer CUST-103 is BLOCKED: Repeated payment chargebacks",
+    "output": null,
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "RejectOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderRejected"
+    ],
+    "taskFailures": {}
+  },
+  "T05": {
+    "key": "incoming/T05-multiple-products.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:4c8f516a-dee0-7380-8433-3d1b69f6fb67_13966408-acad-8869-53d1-f3a74fc854c4",
+    "status": "SUCCEEDED",
+    "error": null,
+    "cause": null,
+    "output": {
+      "orderId": "ORD-5001",
+      "status": "CONFIRMED",
+      "totalAmount": 926.08,
+      "paymentId": "PAY-1A8DB1B87B01",
+      "notificationStatus": "SENT"
+    },
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "CheckProductAvailability",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "CalculateOrderTotal",
+      "ReserveInventory",
+      "WasStockReserved",
+      "ProcessPayment",
+      "ConfirmOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderConfirmed"
+    ],
+    "taskFailures": {}
+  },
+  "T06": {
+    "key": "incoming/T06-temporary-payment-failure.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:ab9667e7-2330-fbaa-41be-11b7dd035985_6f78c555-c350-5034-57d2-b722fa98a464",
+    "status": "SUCCEEDED",
+    "error": null,
+    "cause": null,
+    "output": {
+      "orderId": "ORD-6001",
+      "status": "CONFIRMED",
+      "totalAmount": 104.9,
+      "paymentId": "PAY-6CBA48E44248",
+      "notificationStatus": "SENT"
+    },
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "CalculateOrderTotal",
+      "ReserveInventory",
+      "WasStockReserved",
+      "ProcessPayment",
+      "ConfirmOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderConfirmed"
+    ],
+    "taskFailures": {
+      "ProcessPayment": 2
+    }
+  },
+  "T07": {
+    "key": "incoming/T07-permanent-payment-failure.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:c5777ac6-0a69-3c1f-2246-a6eaefeca0a2_b8e101e1-b7d4-0e3c-6162-17641dc2db34",
+    "status": "FAILED",
+    "error": "OrderRejected.PAYMENT_DECLINED",
+    "cause": "Payment was declined by the payment provider",
+    "output": null,
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "CalculateOrderTotal",
+      "ReserveInventory",
+      "WasStockReserved",
+      "ProcessPayment",
+      "RejectOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderRejected"
+    ],
+    "taskFailures": {
+      "ProcessPayment": 1
+    }
+  },
+  "T08": {
+    "sameKey": {
+      "key": "incoming/T01-valid-order.json",
+      "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:0a6bd60c-82bc-0ff1-e513-62da007b803e_b610475f-0b1c-30b8-6d1b-3d3b7e14132b",
+      "status": "SUCCEEDED",
+      "error": null,
+      "cause": null,
+      "output": {
+        "orderId": "ORD-1001",
+        "result": "DUPLICATE_IGNORED",
+        "existingStatus": "CONFIRMED",
+        "samePayload": true,
+        "originalExecutionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:79dc76ae-5712-2e90-f122-a15bb6c97b95_8176b780-7030-989c-b820-cdc3829c98c1"
+      },
+      "statePath": [
+        "ValidateOrder",
+        "RegisterOrder",
+        "IsDuplicateSubmission",
+        "DuplicateOrderIgnored"
+      ],
+      "taskFailures": {}
+    },
+    "otherKey": {
+      "key": "incoming/T08-duplicate-submission.json",
+      "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:927a0c7d-4d86-d145-e0a0-71bbc71ad948_6689540d-bb23-74f5-4c4e-75cbb8317edc",
+      "status": "SUCCEEDED",
+      "error": null,
+      "cause": null,
+      "output": {
+        "orderId": "ORD-1001",
+        "result": "DUPLICATE_IGNORED",
+        "existingStatus": "CONFIRMED",
+        "samePayload": true,
+        "originalExecutionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:79dc76ae-5712-2e90-f122-a15bb6c97b95_8176b780-7030-989c-b820-cdc3829c98c1"
+      },
+      "statePath": [
+        "ValidateOrder",
+        "RegisterOrder",
+        "IsDuplicateSubmission",
+        "DuplicateOrderIgnored"
+      ],
+      "taskFailures": {}
+    }
+  },
+  "T09": {
+    "key": "incoming/T09-inventory-update.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:98a7f230-b0d8-acc9-56fd-be0641ae912c_2bbdd07d-46d5-323d-ee54-b79631e9f9b7",
+    "status": "SUCCEEDED",
+    "error": null,
+    "cause": null,
+    "output": {
+      "orderId": "ORD-9001",
+      "status": "CONFIRMED",
+      "totalAmount": 136.5,
+      "paymentId": "PAY-09441632CD46",
+      "notificationStatus": "SENT"
+    },
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "CalculateOrderTotal",
+      "ReserveInventory",
+      "WasStockReserved",
+      "ProcessPayment",
+      "ConfirmOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderConfirmed"
+    ],
+    "taskFailures": {}
+  },
+  "T10": {
+    "key": "incoming/T10-order-after-price-change.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:46b74675-0567-d84b-7013-2810b79ea419_15930113-bb5f-cdee-47fd-030925276302",
+    "status": "SUCCEEDED",
+    "error": null,
+    "cause": null,
+    "output": {
+      "orderId": "ORD-10001",
+      "status": "CONFIRMED",
+      "totalAmount": 59.99,
+      "paymentId": "PAY-0D6819760401",
+      "notificationStatus": "SENT"
+    },
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "CalculateOrderTotal",
+      "ReserveInventory",
+      "WasStockReserved",
+      "ProcessPayment",
+      "ConfirmOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderConfirmed"
+    ],
+    "taskFailures": {}
+  },
+  "T11": {
+    "reportKey": "reports/2026/12/27/order-summary_20261227T1034Z_20261227T1039Z.json",
+    "report": {
+      "reportType": "ORDER_SUMMARY",
+      "generatedAt": "2026-12-27T10:40:20.643227Z",
+      "period": {
+        "start": "2026-12-27T10:34:00.000000Z",
+        "end": "2026-12-27T10:39:00.000000Z",
+        "endExclusive": true,
+        "lengthMinutes": 5,
+        "basis": "processedAt (time the order reached its final status), UTC"
+      },
+      "trigger": {
+        "type": "SCHEDULED",
+        "scheduledTime": "2026-12-27T10:39:25Z",
+        "scheduleArn": "arn:aws:scheduler:eu-central-1:<account-id>:schedule/default/se4458-orders-order-report",
+        "schedulerExecutionId": "a26b30ea-dddf-4900-9b9e-f448f990c468"
+      },
+      "summary": {
+        "totalProcessedOrders": 14,
+        "successfulOrders": 7,
+        "rejectedOrders": 7,
+        "failedOrders": 0,
+        "totalRevenue": 1906.37,
+        "averageOrderValue": 272.34,
+        "unitsSold": 15,
+        "currency": "USD"
+      },
+      "rejectionsByReason": {
+        "CUSTOMER_BLOCKED": 1,
+        "INSUFFICIENT_STOCK": 2,
+        "INVALID_ORDER": 2,
+        "PAYMENT_DECLINED": 1,
+        "PAYMENT_UNAVAILABLE": 1
+      },
+      "noOrdersInPeriod": false
+    },
+    "recentExecutions": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED"
+    ]
+  },
+  "T12": {
+    "key": "incoming/T12-notification-failure.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:14af13d8-a95c-08d7-1d08-ecff4dcaefab_a9b8594c-e551-81e9-a342-cbe7c31f6fc3",
+    "status": "SUCCEEDED",
+    "error": null,
+    "cause": null,
+    "output": {
+      "orderId": "ORD-12001",
+      "status": "CONFIRMED",
+      "totalAmount": 25,
+      "paymentId": "PAY-F05E59D0EFF2",
+      "notificationStatus": "FAILED"
+    },
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "CalculateOrderTotal",
+      "ReserveInventory",
+      "WasStockReserved",
+      "ProcessPayment",
+      "ConfirmOrder",
+      "NotifyCustomer",
+      "RecordNotificationFailure",
+      "RouteByOutcome",
+      "OrderConfirmed"
+    ],
+    "taskFailures": {
+      "NotifyCustomer": 1
+    }
+  },
+  "T13": {
+    "incoming/T13a-last-unit.json": {
+      "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:2ed54811-5449-3ee1-5f33-6be87d7461f1_e1f07cce-d035-fb2a-c34f-3ec8891b12c5",
+      "status": "SUCCEEDED",
+      "error": null
+    },
+    "incoming/T13b-last-unit.json": {
+      "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:93492e3c-4f1e-ddc1-81c7-8fe9425bbcd5_f32ee282-9243-3811-0c48-445dc42accb0",
+      "status": "FAILED",
+      "error": "OrderRejected.INSUFFICIENT_STOCK"
+    }
+  },
+  "T14": {
+    "key": "incoming/T14-payment-gateway-down.json",
+    "executionArn": "arn:aws:states:eu-central-1:<account-id>:execution:se4458-orders-order-processing:b642adea-1734-72f8-e2b9-7fcf7c37ab84_d1ef61c7-7bec-4e2a-9699-a0c32a93fa5b",
+    "status": "FAILED",
+    "error": "OrderRejected.PAYMENT_UNAVAILABLE",
+    "cause": "Payment provider was still unavailable after 4 attempts",
+    "output": null,
+    "statePath": [
+      "ValidateOrder",
+      "RegisterOrder",
+      "IsDuplicateSubmission",
+      "IsOrderValid",
+      "CheckCustomerAndProducts",
+      "CheckCustomerEligibility",
+      "CheckEachOrderItem",
+      "CheckProductAvailability",
+      "EvaluateChecks",
+      "CalculateOrderTotal",
+      "ReserveInventory",
+      "WasStockReserved",
+      "ProcessPayment",
+      "RejectOrder",
+      "NotifyCustomer",
+      "RouteByOutcome",
+      "OrderRejected"
+    ],
+    "taskFailures": {
+      "ProcessPayment": 4
+    }
+  },
+  "F1": {
+    "key": "incoming/F1-not-an-order.txt",
+    "patternChecks": {
+      "incoming/x.json": true,
+      "incoming/readme.txt": false,
+      "notifications/ORD-1/CONFIRMED.json": false,
+      "reports/2026/r.json": false
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[
+  { "productId": "P100", "name": "Wireless Mouse", "category": "Accessories", "unitPrice": "25.00", "availableQuantity": 500 },
+  { "productId": "P200", "name": "Mechanical Keyboard", "category": "Accessories", "unitPrice": "89.90", "availableQuantity": 200 },
+  { "productId": "P300", "name": "27-inch 4K Monitor", "category": "Displays", "unitPrice": "349.99", "availableQuantity": 50 },
+  { "productId": "P400", "name": "Aluminium Laptop Stand", "category": "Accessories", "unitPrice": "45.50", "availableQuantity": 100 },
+  { "productId": "P500", "name": "Noise-Cancelling Headphones", "category": "Audio", "unitPrice": "279.00", "availableQuantity": 30 },
+  { "productId": "P600", "name": "Limited Edition Game Console", "category": "Gaming", "unitPrice": "499.00", "availableQuantity": 1 },
+  { "productId": "P700", "name": "USB-C Docking Hub", "category": "Accessories", "unitPrice": "39.99", "availableQuantity": 0 }
+]

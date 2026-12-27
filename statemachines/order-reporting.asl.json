@@ -1,0 +1,83 @@
+{
+  "Comment": "SE 4458 Assignment 3 - Scheduled reporting workflow (Standard). Started by EventBridge Scheduler; summarises the orders processed in the period and stores the report in S3. Lambda ARNs, table and bucket names are template variables filled in by Terraform (templatefile).",
+  "QueryLanguage": "JSONata",
+  "TimeoutSeconds": 300,
+  "StartAt": "WaitForLateWrites",
+  "States": {
+    "WaitForLateWrites": {
+      "Type": "Wait",
+      "Comment": "The period has ended, but an order finalized in its last second may still be on its way into the (eventually consistent) reporting index. 30 s is longer than the finalize-order timeout (15 s).",
+      "Seconds": 30,
+      "Next": "AggregateOrders"
+    },
+    "AggregateOrders": {
+      "Type": "Task",
+      "Comment": "Query the reporting index (processedDate/processedAt) for the period [scheduledTime - periodMinutes, scheduledTime) and aggregate.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${aggregate_orders_arn}",
+        "Payload": "{% $states.input %}"
+      },
+      "TimeoutSeconds": 60,
+      "Assign": {
+        "report": "{% $states.result.Payload.report %}",
+        "reportKey": "{% $states.result.Payload.reportKey %}"
+      },
+      "Output": "{% $states.result.Payload.report.summary %}",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException", "TransientError"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Assign": { "failure": "{% $states.errorOutput %}" },
+          "Next": "ReportGenerationFailed"
+        }
+      ],
+      "Next": "StoreReportInS3"
+    },
+    "StoreReportInS3": {
+      "Type": "Task",
+      "Comment": "Direct S3 PutObject service integration (no Lambda needed). The key is derived from the period, so a retried run overwrites the same report.",
+      "Resource": "arn:aws:states:::aws-sdk:s3:putObject",
+      "Arguments": {
+        "Bucket": "${bucket_name}",
+        "Key": "{% $reportKey %}",
+        "Body": "{% $report %}",
+        "ContentType": "application/json"
+      },
+      "Output": "{% {'bucket': '${bucket_name}', 'reportKey': $reportKey, 'period': $report.period, 'summary': $report.summary} %}",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Assign": { "failure": "{% $states.errorOutput %}" },
+          "Next": "ReportGenerationFailed"
+        }
+      ],
+      "Next": "ReportStored"
+    },
+    "ReportStored": {
+      "Type": "Succeed"
+    },
+    "ReportGenerationFailed": {
+      "Type": "Fail",
+      "Error": "{% 'ReportGenerationFailed.' & ($exists($failure.Error) ? $failure.Error : 'Unknown') %}",
+      "Cause": "{% $exists($failure.Cause) ? $string($failure.Cause) : 'See the execution event history' %}"
+    }
+  }
+}

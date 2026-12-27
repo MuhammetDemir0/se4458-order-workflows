@@ -1,0 +1,13 @@
+{
+  "orderId": "ORD-14001",
+  "customerId": "CUST-102",
+  "items": [
+    {
+      "productId": "P200",
+      "quantity": 2
+    }
+  ],
+  "paymentMethod": "CREDIT_CARD",
+  "deliveryType": "STANDARD",
+  "paymentToken": "tok_gateway_down"
+}

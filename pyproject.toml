@@ -1,0 +1,26 @@
+[project]
+name = "se4458-order-workflows"
+version = "1.0.0"
+description = "SE 4458 Assignment 3 - Serverless order processing with AWS Step Functions, Lambda, EventBridge and DynamoDB"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests", "src/layer/python"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+src = ["src/layer/python", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B904"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["orderlib", "common", "conftest", "workflow_sim"]
+
+[tool.ruff.lint.per-file-ignores]
+# Evidence messages in the scenario runner are long f-strings on purpose.
+"scripts/run_scenarios.py" = ["E501"]

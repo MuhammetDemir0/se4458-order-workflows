@@ -1,0 +1,15 @@
+{
+  "orderId": "ORD-2001",
+  "customerId": "CUST-101",
+  "items": [
+    {
+      "productId": "P100",
+      "quantity": 0
+    },
+    {
+      "productId": "P200",
+      "quantity": "two"
+    }
+  ],
+  "paymentMethod": "CASH"
+}
